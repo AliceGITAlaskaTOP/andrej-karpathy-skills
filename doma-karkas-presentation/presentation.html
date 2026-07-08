@@ -1,0 +1,584 @@
+<meta charset="utf-8">
+<title>Интел Групп — презентация компании</title>
+<style>
+/* ============ FONTS ============ */
+@font-face{
+  font-family:'Montserrat';
+  src:url('assets/fonts/Montserrat.ttf') format('truetype');
+  font-weight:100 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:'Manrope';
+  src:url('assets/fonts/Manrope.ttf') format('truetype');
+  font-weight:200 800; font-style:normal; font-display:block;
+}
+
+/* ============ TOKENS ============ */
+:root{
+  --forest:#1E4635;      /* primary dark green */
+  --forest-deep:#132D22;
+  --forest-2:#2C5E45;
+  --moss:#6E8E74;
+  --gold:#B4832E;        /* accent on light */
+  --gold-bright:#E1BE6E; /* accent on dark  */
+  --gold-soft:#EEDFB4;
+  --cream:#F6F0E4;
+  --cream-2:#FBF7EF;
+  --paper:#FFFFFF;
+  --ink:#1E2822;
+  --muted:#586158;
+  --faint:#8B948A;
+  --line:#E7DFCD;
+  --line-2:#EFE9DB;
+}
+
+/* ============ RESET ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#2a2a2a}
+body{font-family:'Manrope',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.06;letter-spacing:-0.01em}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ============ SLIDE FRAME ============ */
+.slide{
+  position:relative;width:1280px;height:720px;overflow:hidden;
+  background:var(--cream-2);
+  display:flex;flex-direction:column;
+  padding:50px 66px 40px;
+  page-break-after:always;break-after:page;
+}
+.slide:last-of-type{page-break-after:auto;break-after:auto}
+
+/* chrome */
+.chrome{display:flex;justify-content:space-between;align-items:center;flex:none}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:'Montserrat';font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.eyebrow .no{color:var(--forest);opacity:.35;font-variant-numeric:tabular-nums}
+.eyebrow .bar{width:26px;height:2px;background:var(--gold);border-radius:2px}
+.brandmark{display:flex;align-items:center;gap:9px;color:var(--forest)}
+.brandmark .bm-ic{width:26px;height:26px;display:grid;place-items:center;background:var(--forest);border-radius:6px;color:var(--gold-bright)}
+.brandmark .bm-ic .ic{width:16px;height:16px;stroke-width:1.9}
+.brandmark .bm-tx{font-family:'Montserrat';font-weight:800;font-size:12.5px;letter-spacing:.14em}
+.brandmark .bm-tx small{display:block;font-weight:600;font-size:8.5px;letter-spacing:.22em;color:var(--faint)}
+
+/* footer */
+.foot{display:flex;justify-content:space-between;align-items:center;flex:none;font-size:11px;color:var(--faint);letter-spacing:.06em;padding-top:14px;border-top:1px solid var(--line)}
+.foot .site{color:var(--forest-2);font-weight:600}
+.foot .pg{font-family:'Montserrat';font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.14em}
+
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+/* section title lockup */
+.lead h2{font-size:38px;color:var(--forest);letter-spacing:-0.02em}
+.lead p.sub{margin-top:12px;font-size:15px;color:var(--muted);max-width:760px;line-height:1.55}
+.rule-g{width:54px;height:3px;background:var(--gold);border-radius:3px;margin:16px 0 0}
+
+/* ============ CARDS / GRIDS ============ */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.grid{display:grid;gap:16px}
+
+/* feature card */
+.feat{padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.feat .cap{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(150deg,#274f3c,#1a3e2e);color:var(--gold-bright)}
+.feat h4{font-size:15.5px;color:var(--ink);font-weight:700;line-height:1.2}
+.feat p{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* stat tile */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 26px 24px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;background:var(--gold);border-radius:3px}
+.tile .num{font-family:'Montserrat';font-weight:800;font-size:44px;color:var(--forest);line-height:1;letter-spacing:-0.02em}
+.tile .num em{font-style:normal;font-size:22px;color:var(--gold);font-weight:700}
+.tile .lbl{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.4}
+
+/* ============ COVER ============ */
+.cover{background:radial-gradient(120% 130% at 82% 8%,#265340 0%,#1B4234 42%,#132D22 100%);color:#F3ECDD;padding:0}
+.cover .cvpad{flex:1;display:flex;flex-direction:column;padding:56px 72px 52px;position:relative;z-index:2}
+.bp-grid{position:absolute;inset:0;z-index:1;opacity:.16;
+  background-image:linear-gradient(#ffffff22 1px,transparent 1px),linear-gradient(90deg,#ffffff22 1px,transparent 1px);
+  background-size:46px 46px;background-position:center}
+.cover .topline{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .badge{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,#2f6249,#204334);border:1px solid #ffffff2a;color:var(--gold-bright)}
+.logo .badge .ic{width:30px;height:30px;stroke-width:1.8}
+.logo .wm{font-family:'Montserrat';font-weight:800;font-size:21px;letter-spacing:.16em;color:#fff;line-height:1}
+.logo .wm small{display:block;font-weight:600;font-size:10px;letter-spacing:.3em;color:var(--gold-bright);margin-top:5px}
+.cover .badge-year{font-family:'Montserrat';font-weight:700;font-size:12px;letter-spacing:.16em;color:var(--gold-bright);border:1px solid #ffffff33;padding:9px 16px;border-radius:100px}
+.cover .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.kick{font-family:'Montserrat';font-weight:700;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:20px}
+.cover h1{font-size:66px;font-weight:800;line-height:1.02;letter-spacing:-0.025em;color:#fff;max-width:930px}
+.cover h1 .g{color:var(--gold-bright)}
+.cover .tag{margin-top:24px;font-size:19px;color:#DCD3C0;max-width:680px;line-height:1.5;font-weight:400}
+.chips{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:9px;font-family:'Montserrat';font-weight:600;font-size:13.5px;letter-spacing:.02em;color:#EBE3D2;background:#ffffff12;border:1px solid #ffffff24;padding:11px 18px;border-radius:100px}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-bright)}
+.cover .botline{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #ffffff22;padding-top:22px}
+.cover .botline .c-site{font-family:'Montserrat';font-weight:700;font-size:16px;letter-spacing:.06em;color:#fff}
+.cover .botline .c-site small{display:block;font-weight:500;font-size:11px;letter-spacing:.16em;color:var(--gold-bright);margin-top:6px;text-transform:uppercase}
+.cover .botline .c-ph{text-align:right}
+.cover .botline .c-ph .n{font-family:'Montserrat';font-weight:800;font-size:22px;color:#fff;letter-spacing:.01em}
+.cover .botline .c-ph small{display:block;font-size:11px;letter-spacing:.14em;color:#B9C3B4;margin-top:5px;text-transform:uppercase}
+
+/* ============ ABOUT (slide 2) ============ */
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;height:100%}
+.about .txt h2{font-size:36px;color:var(--forest);letter-spacing:-0.02em;max-width:520px}
+.about .txt .para{margin-top:20px;font-size:15px;line-height:1.62;color:var(--ink);max-width:540px}
+.about .txt .mission{margin-top:20px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;font-size:14px;line-height:1.55;color:var(--muted)}
+.about .txt .mission b{color:var(--forest);font-weight:700}
+.vals{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.vals span{font-size:12px;font-weight:600;color:var(--forest-2);background:#EAF0E9;border:1px solid #D8E4D6;padding:7px 13px;border-radius:100px}
+.about .panel{background:linear-gradient(160deg,#22493780,#1a3e2e12);border:1px solid var(--line);border-radius:18px;padding:8px}
+.factlist{display:flex;flex-direction:column}
+.factrow{display:flex;gap:16px;align-items:flex-start;padding:17px 18px;border-radius:12px}
+.factrow+.factrow{border-top:1px solid var(--line-2)}
+.factrow .fic{width:40px;height:40px;border-radius:10px;background:var(--forest);color:var(--gold-bright);display:grid;place-items:center;flex:none}
+.factrow .fic .ic{width:21px;height:21px}
+.factrow .ft{font-family:'Montserrat';font-weight:700;font-size:14.5px;color:var(--ink);line-height:1.2}
+.factrow .fd{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+
+/* ============ NUMBERS (slide 3) ============ */
+.tiles6{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.tile{min-height:214px;display:flex;flex-direction:column;justify-content:center}
+.tile .num,.tile .lbl{position:relative;z-index:1}
+.tile .lbl{max-width:82%}
+.tile .wic{position:absolute;right:14px;bottom:6px;width:96px;height:96px;fill:none;stroke:var(--forest);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.06;pointer-events:none}
+
+/* ============ TECH (slide 4) ============ */
+.tech{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:26px}
+.tcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:9px}
+.tcard .sw{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff}
+.tcard .sw .ic{width:19px;height:19px;stroke-width:1.7}
+.tcard h4{font-size:15px;color:var(--ink);font-weight:700}
+.tcard p{font-size:11.5px;color:var(--muted);line-height:1.45}
+
+/* ============ STEPS (slide 6) ============ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;position:relative}
+.step .sn{font-family:'Montserrat';font-weight:800;font-size:15px;color:var(--gold);letter-spacing:.05em}
+.step .stitle{font-family:'Montserrat';font-weight:700;font-size:16px;color:var(--ink);margin-top:12px;line-height:1.2}
+.step p{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.step .sbar{width:30px;height:3px;background:var(--line);border-radius:3px;margin-top:14px}
+.step.on .sbar{background:var(--gold)}
+
+/* ============ CHECKLIST (slide 7) ============ */
+.checkwrap{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-top:8px}
+.chk{display:flex;gap:15px;align-items:flex-start;padding:15px 4px;border-bottom:1px solid var(--line)}
+.chk .ck{width:30px;height:30px;border-radius:50%;background:#EAF0E9;color:var(--forest-2);display:grid;place-items:center;flex:none}
+.chk .ck .ic{width:17px;height:17px;stroke-width:2.1}
+.chk .ct h4{font-size:14.5px;color:var(--ink);font-weight:700}
+.chk .ct p{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+/* ============ PROJECTS (slide 8) ============ */
+.projs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.proj{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.proj .vis{height:104px;position:relative;display:grid;place-items:center;color:#ffffffcc}
+.proj .vis .ic{width:46px;height:46px;stroke-width:1.3;opacity:.9}
+.proj .vis .badge{position:absolute;top:10px;right:10px;font-family:'Montserrat';font-weight:800;font-size:10.5px;letter-spacing:.04em;color:var(--forest-deep);background:var(--gold-bright);padding:4px 9px;border-radius:100px}
+.proj .pc{padding:16px 17px 18px}
+.proj .pname{font-family:'Montserrat';font-weight:700;font-size:17px;color:var(--ink)}
+.proj .parea{font-size:12px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px}
+.proj .price{margin-top:13px;font-family:'Montserrat';font-weight:800;font-size:19px;color:var(--forest)}
+.proj .price small{display:block;font-weight:600;font-size:10.5px;color:var(--faint);letter-spacing:.04em;margin-top:3px;text-transform:uppercase}
+.proj .oldp{font-size:11px;color:var(--faint);text-decoration:line-through;margin-top:5px}
+.pfoot{margin-top:20px;display:flex;justify-content:space-between;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 22px}
+.pfoot .pr{font-size:13px;color:var(--muted)}
+.pfoot .pr b{font-family:'Montserrat';color:var(--forest);font-weight:800;font-size:16px}
+.pfoot .styles{font-size:11.5px;color:var(--faint);text-align:right;max-width:560px;line-height:1.5}
+
+/* ============ TEAM (slide 11) ============ */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:6px}
+.person .av{width:58px;height:58px;border-radius:14px;background:linear-gradient(150deg,#274f3c,#17382a);color:var(--gold-bright);display:grid;place-items:center;font-family:'Montserrat';font-weight:800;font-size:20px;letter-spacing:.03em;margin-bottom:8px}
+.person .pn{font-family:'Montserrat';font-weight:700;font-size:15.5px;color:var(--ink);line-height:1.2}
+.person .role{font-size:12px;color:var(--gold);font-weight:600}
+.person .exp{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.teamnote{margin-top:18px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.teamnote .ic{width:18px;height:18px;color:var(--gold);stroke-width:1.8}
+
+/* ============ RATINGS (slide 12) ============ */
+.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:24px}
+.rcard{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:20px 18px;text-align:center}
+.rcard .plat{font-family:'Montserrat';font-weight:700;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.rcard .score{font-family:'Montserrat';font-weight:800;font-size:34px;color:var(--forest);margin-top:10px;line-height:1}
+.stars{display:flex;justify-content:center;gap:2px;margin-top:8px;color:var(--gold-bright)}
+.stars .ic{width:14px;height:14px;fill:var(--gold-bright);stroke:var(--gold-bright)}
+.rcard .cnt{font-size:11px;color:var(--faint);margin-top:9px}
+.reco{margin-top:20px;background:linear-gradient(150deg,#22493780,#1a3e2e10);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;padding:20px 24px;display:flex;align-items:center;gap:18px}
+.reco .big{font-family:'Montserrat';font-weight:800;font-size:34px;color:var(--forest);flex:none}
+.reco .rt{font-size:14.5px;color:var(--ink);line-height:1.4}
+.reco .rt b{color:var(--forest)}
+
+/* ============ CONTACTS (slide 13) ============ */
+.close{background:radial-gradient(120% 130% at 15% 12%,#265340 0%,#1B4234 44%,#132D22 100%);color:#F3ECDD;padding:0}
+.close .cpad{flex:1;display:flex;flex-direction:column;padding:56px 72px 48px;position:relative;z-index:2}
+.close .top{display:flex;justify-content:space-between;align-items:center}
+.close .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.close h2{font-size:52px;font-weight:800;color:#fff;letter-spacing:-0.025em;line-height:1.05;max-width:780px}
+.close h2 .g{color:var(--gold-bright)}
+.close .csub{margin-top:18px;font-size:17px;color:#D3CBB8;max-width:560px;line-height:1.5}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 40px;margin-top:38px;max-width:940px}
+.cline{display:flex;align-items:center;gap:14px}
+.cline .cic{width:42px;height:42px;border-radius:11px;background:#ffffff14;border:1px solid #ffffff26;display:grid;place-items:center;color:var(--gold-bright);flex:none}
+.cline .cic .ic{width:20px;height:20px}
+.cline .cx small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9EA99C;margin-bottom:4px}
+.cline .cx .v{font-family:'Montserrat';font-weight:700;font-size:15.5px;color:#fff;letter-spacing:.01em}
+.close .cfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff22;padding-top:22px;font-size:11.5px;color:#9EA99C;letter-spacing:.04em}
+.close .socials{display:flex;gap:10px}
+.close .socials span{font-size:11.5px;color:#CFC7B4;background:#ffffff10;border:1px solid #ffffff22;padding:6px 13px;border-radius:100px;font-weight:600}
+
+/* ============ SCREEN PREVIEW ============ */
+@media screen{
+  body{padding:26px 0;display:flex;flex-direction:column;align-items:center;gap:26px}
+  .slide{box-shadow:0 18px 50px rgba(0,0,0,.45);border-radius:8px}
+}
+@media print{
+  html,body{background:#fff}
+  body{padding:0;gap:0;display:block}
+  .slide{box-shadow:none;border-radius:0}
+}
+@page{size:1280px 720px;margin:0}
+</style>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-roof" viewBox="0 0 24 24"><path d="M2 14 12 6l10 8"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.4 12 4l9 7.4"/><path d="M5.5 10V20h13V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.6v5.2c0 4.5 3 7.7 7 9.2 4-1.5 7-4.7 7-9.2V5.6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9V4Z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.2 12S6 5.6 12 5.6 21.8 12 21.8 12 18 18.4 12 18.4 2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8.5 13.4-1.6 7.1 5.1-2.9 5.1 2.9-1.6-7.1"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v7m4.5-7v7m5-7v7M19 10v7"/><path d="M3.5 20h17"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.8-9 4.8-9-4.8L12 3Z"/><path d="m3 12.5 9 4.8 9-4.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.5L19 7"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="m6 18 12-12"/><circle cx="8" cy="8" r="2.1"/><circle cx="16" cy="16" r="2.1"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M8 7h8"/><path d="M8.5 12h0M12 12h0M15.5 12h0M8.5 16h0M12 16h0M15.5 16h0"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.2"/><path d="M3 10h18"/><circle cx="17" cy="14" r="1.1"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3h7l4.5 4.5V21h-11.5V3Z"/><path d="M13 3v5h5M9.5 13h5M9.5 16.5h5"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.5 6.5a3.6 3.6 0 0 1 4.6 4.6l2.4 2.4-2.2 2.2-2.4-2.4a3.6 3.6 0 0 1-4.6-4.6l2 2 1.4-1.4-1.6-1.6Z"/><path d="m10.5 13-6 6 1.9 1.9 6-6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.2 20c0-3.5 2.9-5.6 5.8-5.6s5.8 2.1 5.8 5.6"/><path d="M16.5 5.5a3 3 0 0 1 0 5.6M21 20c0-2.9-1.9-4.7-3.9-5.2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.2 2.6 5.5 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.6l6-.9L12 3.2Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.2l1.6 4.2-2.1 1.5a11 11 0 0 0 4.9 4.9l1.5-2.1L18 16v3.2a1.2 1.2 0 0 1-1.3 1.2A15.5 15.5 0 0 1 3.6 6.3 1.2 1.2 0 0 1 5 4Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7 8.4 6 8.4-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c0 9-5.5 14-13 13 0-7 4.5-12 13-13Z"/><path d="M8 19c2-5 5-8 9-10"/></symbol>
+  <symbol id="i-brick" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18M12 5v3.5M8 12v3.5M16 12v3.5M12 15.5V19"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="m10.8 10.8 8 8M16 16l2.2-2.2M18.5 18.5l2-2"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M4 14 14 4l6 6-10 10-6-6Z"/><path d="m8 10 1.8 1.8M11 7l1.8 1.8M14 12l1.8 1.8"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 6 4.5 4.2a1.6 1.6 0 0 1-2.2 2.3L11.5 11"/><path d="m3 8 4-2 5 4-2.2 2.2a1.6 1.6 0 0 1-2.3 0L6 12"/><path d="m21 8-4-2M13 18l-2-2M10 20l-2-2"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6l3-2v17H3Z"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 9l3-4 3 4a3 3 0 0 1-6 0ZM14 9l3-4 3 4a3 3 0 0 1-6 0Z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 5 3.5 11.6l5.2 1.6M21 5l-3 13-5.3-4.2-3.9 3.4-.6-4.8L21 5Z"/></symbol>
+</svg>
+
+<!-- ==================== SLIDE 1 · COVER ==================== -->
+<section class="slide cover">
+  <div class="bp-grid"></div>
+  <div class="cvpad">
+    <div class="topline">
+      <div class="logo">
+        <div class="badge"><svg class="ic"><use href="#i-roof"/></svg></div>
+        <div class="wm">ИНТЕЛ ГРУПП<small>СТРОИТЕЛЬСТВО ДОМОВ</small></div>
+      </div>
+      <div class="badge-year">С 2011 ГОДА · 700 ДОМОВ</div>
+    </div>
+    <div class="mid">
+      <div class="kick">Презентация компании</div>
+      <h1>Строим тёплые дома <span class="g">под ключ</span> за 3 месяца</h1>
+      <p class="tag">Загородная недвижимость комфорт-класса в Москве и Московской области. Фиксированная цена по договору и гарантия 20 лет.</p>
+      <div class="chips">
+        <span class="chip"><span class="dot"></span>Фиксированная цена</span>
+        <span class="chip"><span class="dot"></span>Гарантия 20 лет</span>
+        <span class="chip"><span class="dot"></span>Смета в день обращения</span>
+        <span class="chip"><span class="dot"></span>Независимый технадзор</span>
+      </div>
+    </div>
+    <div class="botline">
+      <div class="c-site">doma-karkas.ru<small>Москва · Московская область</small></div>
+      <div class="c-ph"><div class="n">+7 (495) 116-96-52</div><small>Отдел продаж · ПН–СБ 9:00–18:00</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 2 · О КОМПАНИИ ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">02</span><span class="bar"></span>О компании</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="about">
+      <div class="txt">
+        <h2>Загородные дома, которым доверяют</h2>
+        <div class="rule-g"></div>
+        <p class="para">С 2011 года компания «Интел Групп» проектирует и строит загородные дома и коттеджи комфорт-класса в Москве и Московской области. За это время мы построили более <b>700 домов</b> — от компактных дач до просторных семейных резиденций.</p>
+        <div class="mission">Наша миссия — создавать комфортное и качественное жильё для молодых семей ради улучшения их <b>жизни, здоровья и благосостояния.</b></div>
+        <div class="vals">
+          <span>Строим честно и открыто</span>
+          <span>Доверие — наш главный актив</span>
+          <span>Приветствуем контроль</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="factlist">
+          <div class="factrow"><span class="fic"><svg class="ic"><use href="#i-users"/></svg></span><div><div class="ft">Собственные бригады</div><div class="fd">Строим сами, без субподряда и посредников</div></div></div>
+          <div class="factrow"><span class="fic"><svg class="ic"><use href="#i-factory"/></svg></span><div><div class="ft">Собственное производство</div><div class="fd">Деревянные конструкции и фермы — свой цех</div></div></div>
+          <div class="factrow"><span class="fic"><svg class="ic"><use href="#i-shield"/></svg></span><div><div class="ft">4 уровня контроля качества</div><div class="fd">Проверка на каждом этапе строительства</div></div></div>
+          <div class="factrow"><span class="fic"><svg class="ic"><use href="#i-handshake"/></svg></span><div><div class="ft">Каждый 3-й клиент — по рекомендации</div><div class="fd">Лучшее подтверждение репутации</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">02 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 3 · ЦИФРЫ ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">03</span><span class="bar"></span>Компания в цифрах</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="tiles6">
+      <div class="tile"><svg class="wic"><use href="#i-calendar"/></svg><div class="num">2011</div><div class="lbl">год основания компании</div></div>
+      <div class="tile"><svg class="wic"><use href="#i-home"/></svg><div class="num">700<em>+</em></div><div class="lbl">построенных домов и коттеджей</div></div>
+      <div class="tile"><svg class="wic"><use href="#i-shield"/></svg><div class="num">20<em> лет</em></div><div class="lbl">гарантия на построенный дом</div></div>
+      <div class="tile"><svg class="wic"><use href="#i-clock"/></svg><div class="num">3<em> мес.</em></div><div class="lbl">средний срок строительства «под ключ»</div></div>
+      <div class="tile"><svg class="wic"><use href="#i-layers"/></svg><div class="num">8</div><div class="lbl">технологий строительства на выбор</div></div>
+      <div class="tile"><svg class="wic"><use href="#i-star"/></svg><div class="num">4.9<em>★</em></div><div class="lbl">средний рейтинг на картах и площадках</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">03 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 4 · ТЕХНОЛОГИИ ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">04</span><span class="bar"></span>Технологии строительства</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="lead"><h2>Дом из любого материала</h2><p class="sub">Подбираем технологию под ваш бюджет, участок и требования к теплу и срокам.</p></div>
+    <div class="tech">
+      <div class="tcard"><div class="sw" style="background:#5B7C63"><svg class="ic"><use href="#i-layers"/></svg></div><h4>Газобетон</h4><p>Тёплый и ровный, быстрый монтаж</p></div>
+      <div class="tcard"><div class="sw" style="background:#A9642F"><svg class="ic"><use href="#i-brick"/></svg></div><h4>Керамоблок</h4><p>Прочность и экологичность</p></div>
+      <div class="tcard"><div class="sw" style="background:#2C5E45"><svg class="ic"><use href="#i-home"/></svg></div><h4>Каркас</h4><p>Канадская технология, круглый год</p></div>
+      <div class="tcard"><div class="sw" style="background:#8C3B2E"><svg class="ic"><use href="#i-brick"/></svg></div><h4>Кирпич</h4><p>Классика на века</p></div>
+      <div class="tcard"><div class="sw" style="background:#6E7C55"><svg class="ic"><use href="#i-layers"/></svg></div><h4>Керамзитобетон</h4><p>«Дышащие» тёплые стены</p></div>
+      <div class="tcard"><div class="sw" style="background:#8A6A3B"><svg class="ic"><use href="#i-leaf"/></svg></div><h4>Клеёный брус</h4><p>Натуральное дерево</p></div>
+      <div class="tcard"><div class="sw" style="background:#728089"><svg class="ic"><use href="#i-layers"/></svg></div><h4>Пеноблок</h4><p>Доступно и тепло</p></div>
+      <div class="tcard"><div class="sw" style="background:#5C5450"><svg class="ic"><use href="#i-brick"/></svg></div><h4>Камень</h4><p>Премиальная надёжность</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">04 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 5 · ПРЕИМУЩЕСТВА ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">05</span><span class="bar"></span>Почему выбирают нас</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="lead" style="margin-bottom:22px"><h2>Восемь причин доверить нам стройку</h2><div class="rule-g"></div></div>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-tag"/></svg></div><h4>Фиксированная цена</h4><p>Стоимость закреплена в договоре — без скрытых доплат</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-shield"/></svg></div><h4>Гарантия 20 лет</h4><p>На дом и качество всех выполненных работ</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-calc"/></svg></div><h4>Смета в день обращения</h4><p>Точный расчёт стоимости — сразу</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-eye"/></svg></div><h4>Технадзор в подарок</h4><p>Независимый контроль качества включён</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-award"/></svg></div><h4>Сертифицированные мастера</h4><p>Обучение на заводах Bonolit, Ytong, Технониколь</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-bank"/></svg></div><h4>Работа через эскроу</h4><p>Ваши деньги под защитой банка</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-percent"/></svg></div><h4>Семейная ипотека от 6%</h4><p>Помогаем оформить и одобрить кредит</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-window"/></svg></div><h4>Панорамные окна в подарок</h4><p>Больше света и вида из вашего дома</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">05 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 6 · ЭТАПЫ ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">06</span><span class="bar"></span>Как мы работаем</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="lead"><h2>От заявки до ключей — шесть шагов</h2><p class="sub">Прозрачный процесс с фиксированной ценой и контролем на каждом этапе.</p></div>
+    <div class="steps">
+      <div class="step on"><div class="sn">01</div><div class="stitle">Консультация и смета</div><p>Обсуждаем задачу и даём точный расчёт стоимости в день обращения.</p><div class="sbar"></div></div>
+      <div class="step on"><div class="sn">02</div><div class="stitle">Проект дома</div><p>Выбираете из каталога готовый проект или заказываете индивидуальный.</p><div class="sbar"></div></div>
+      <div class="step on"><div class="sn">03</div><div class="stitle">Договор</div><p>Фиксируем цену, сроки и объём работ. Поэтапная система оплаты.</p><div class="sbar"></div></div>
+      <div class="step on"><div class="sn">04</div><div class="stitle">Строительство</div><p>Собственные бригады возводят дом «под ключ» — в среднем за 3 месяца.</p><div class="sbar"></div></div>
+      <div class="step on"><div class="sn">05</div><div class="stitle">Технадзор</div><p>Независимый контроль качества сопровождает все этапы стройки.</p><div class="sbar"></div></div>
+      <div class="step on"><div class="sn">06</div><div class="stitle">Сдача под ключ</div><p>Передаём готовый дом с гарантией 20 лет. Заезжайте и живите.</p><div class="sbar"></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">06 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 7 · ПОД КЛЮЧ ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">07</span><span class="bar"></span>Строительство «под ключ»</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="lead" style="margin-bottom:14px"><h2>Всё включено в договор</h2><p class="sub">Берём на себя весь цикл — от фундамента до благоустройства и документов.</p></div>
+    <div class="checkwrap">
+      <div class="chk"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div class="ct"><h4>Фундамент и несущие конструкции</h4><p>Точный расчёт под грунт и материал дома</p></div></div>
+      <div class="chk"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div class="ct"><h4>Кровля и фасад</h4><p>Наружная отделка и надёжная крыша</p></div></div>
+      <div class="chk"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div class="ct"><h4>Окна и двери</h4><p>Установка, панорамное остекление в подарок</p></div></div>
+      <div class="chk"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div class="ct"><h4>Инженерные коммуникации</h4><p>Электрика, канализация, газификация</p></div></div>
+      <div class="chk"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div class="ct"><h4>Внутренняя отделка</h4><p>Готовые к проживанию помещения</p></div></div>
+      <div class="chk"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div class="ct"><h4>Благоустройство участка</h4><p>Ландшафтные работы вокруг дома</p></div></div>
+      <div class="chk"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div class="ct"><h4>Проектирование</h4><p>Работа профессиональных архитекторов</p></div></div>
+      <div class="chk"><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div class="ct"><h4>Юридическое сопровождение</h4><p>Бесплатно на всех этапах сделки</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">07 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 8 · ПРОЕКТЫ ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">08</span><span class="bar"></span>Каталог проектов</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="lead"><h2>Более 100 готовых проектов</h2><p class="sub">Одноэтажные, двухэтажные и с мансардой — от 100 до 300+ м². Или спроектируем ваш.</p></div>
+    <div class="projs">
+      <div class="proj">
+        <div class="vis" style="background:linear-gradient(150deg,#2C5E45,#193c2c)"><svg class="ic"><use href="#i-home"/></svg></div>
+        <div class="pc"><div class="pname">Виченца</div><div class="parea"><svg class="ic" style="width:13px;height:13px;color:var(--gold)"><use href="#i-ruler"/></svg>132,9 м² · с мансардой</div><div class="price">5 254 000 ₽<small>под ключ</small></div></div>
+      </div>
+      <div class="proj">
+        <div class="vis" style="background:linear-gradient(150deg,#3a6b50,#20493636)"><svg class="ic"><use href="#i-home"/></svg></div>
+        <div class="pc"><div class="pname">Алькасар</div><div class="parea"><svg class="ic" style="width:13px;height:13px;color:var(--gold)"><use href="#i-ruler"/></svg>240,1 м² · два этажа</div><div class="price">6 090 000 ₽<small>под ключ</small></div></div>
+      </div>
+      <div class="proj">
+        <div class="vis" style="background:linear-gradient(150deg,#2C5E45,#193c2c)"><svg class="ic"><use href="#i-home"/></svg></div>
+        <div class="pc"><div class="pname">Озарк</div><div class="parea"><svg class="ic" style="width:13px;height:13px;color:var(--gold)"><use href="#i-ruler"/></svg>218 м² · два этажа</div><div class="price">7 911 000 ₽<small>под ключ</small></div></div>
+      </div>
+      <div class="proj">
+        <div class="vis" style="background:linear-gradient(150deg,#8A6A3B,#5c4526)"><span class="badge">−15%</span><svg class="ic"><use href="#i-home"/></svg></div>
+        <div class="pc"><div class="pname">Порт-Луи</div><div class="parea"><svg class="ic" style="width:13px;height:13px;color:var(--gold)"><use href="#i-ruler"/></svg>111 м² · одноэтажный</div><div class="price">4 671 795 ₽<small>по акции</small></div><div class="oldp">5 496 230 ₽</div></div>
+      </div>
+    </div>
+    <div class="pfoot">
+      <div class="pr">Стоимость домов — <b>от 2,9 до 22,8 млн ₽</b></div>
+      <div class="styles">Стили: скандинавский · шале · барнхаус · хай-тек · фахверк · альпийский · английский · классический</div>
+    </div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">08 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 9 · ФИНАНСИРОВАНИЕ ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">09</span><span class="bar"></span>Ипотека и оплата</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="lead" style="margin-bottom:22px"><h2>Удобное финансирование стройки</h2><p class="sub">Помогаем оформить ипотеку и выстраиваем безопасную схему расчётов.</p></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-percent"/></svg></div><h4>Семейная ипотека от 6%</h4><p>Господдержка для семей с детьми на строительство дома</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-bank"/></svg></div><h4>Работа с ведущими банками</h4><p>Подбираем программу и сопровождаем одобрение</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-shield"/></svg></div><h4>Защищённые эскроу-счета</h4><p>Деньги хранятся в банке до сдачи этапа работ</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-wallet"/></svg></div><h4>Поэтапная оплата</h4><p>Платите по факту выполненных работ, а не авансом</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-doc"/></svg></div><h4>Помощь с документами</h4><p>Оформление и сбор пакета — берём на себя</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-calc"/></svg></div><h4>Бесплатная консультация</h4><p>Рассчитаем ежемесячный платёж под ваш бюджет</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">09 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 10 · ГАРАНТИИ ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">10</span><span class="bar"></span>Качество и гарантии</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="lead" style="margin-bottom:22px"><h2>Контроль на каждом этапе</h2><p class="sub">Мы не боимся проверок — мы их создаём и приветствуем.</p></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-shield"/></svg></div><h4>Гарантия 20 лет</h4><p>Долгосрочная ответственность за построенный дом</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-scale"/></svg></div><h4>4 уровня контроля</h4><p>Собственная система проверки качества работ</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-eye"/></svg></div><h4>Независимый технадзор</h4><p>Внешний контроль в подарок каждому клиенту</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-award"/></svg></div><h4>Сертифицированные мастера</h4><p>Технониколь, Ytong, Bonolit, Poritep</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-factory"/></svg></div><h4>Собственное производство</h4><p>Конструкции и фермы — свой цех и контроль</p></div>
+      <div class="card feat"><div class="cap"><svg class="ic"><use href="#i-tag"/></svg></div><h4>Смета без сюрпризов</h4><p>Точный расчёт конструктива — цена не растёт</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">10 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 11 · КОМАНДА ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">11</span><span class="bar"></span>Наша команда</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="lead"><h2>Профессионалы с опытом</h2><p class="sub">Компанией руководят специалисты, посвятившие домостроению более десяти лет.</p></div>
+    <div class="team">
+      <div class="person"><div class="av">СК</div><div class="pn">Станислав Кореневский</div><div class="role">Генеральный директор</div><div class="exp">В отрасли с 2011 года. Образование — РЭА им. Плеханова.</div></div>
+      <div class="person"><div class="av">ДЖ</div><div class="pn">Денис Жанжора</div><div class="role">Финансовый директор</div><div class="exp">Опыт с 2009 года. Образование — МГСУ.</div></div>
+      <div class="person"><div class="av">ИС</div><div class="pn">Ирина Савицкая</div><div class="role">Архитектор</div><div class="exp">19 лет практики в проектировании частных домов.</div></div>
+      <div class="person"><div class="av">СГ</div><div class="pn">Святослав Габелков</div><div class="role">Архитектор</div><div class="exp">20 лет опыта в архитектуре и загородном домостроении.</div></div>
+    </div>
+    <div class="teamnote"><svg class="ic"><use href="#i-users"/></svg>А также: собственные строительные бригады, отдел ПТО, руководители проектов и производители работ.</div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">11 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 12 · ОТЗЫВЫ ==================== -->
+<section class="slide">
+  <div class="chrome">
+    <div class="eyebrow"><span class="no">12</span><span class="bar"></span>Нам доверяют</div>
+    <div class="brandmark"><span class="bm-ic"><svg class="ic"><use href="#i-roof"/></svg></span><span class="bm-tx">ИНТЕЛ ГРУПП<small>DOMA-KARKAS.RU</small></span></div>
+  </div>
+  <div class="body">
+    <div class="lead"><h2>Репутация, подтверждённая отзывами</h2><p class="sub">Высокие оценки на всех независимых площадках и картах.</p></div>
+    <div class="rate">
+      <div class="rcard"><div class="plat">Яндекс.Карты</div><div class="score">4.9</div><div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><div class="cnt">56 отзывов</div></div>
+      <div class="rcard"><div class="plat">2ГИС</div><div class="score">5.0</div><div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><div class="cnt">19 отзывов</div></div>
+      <div class="rcard"><div class="plat">Domclick</div><div class="score">4.9</div><div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><div class="cnt">22 отзыва</div></div>
+      <div class="rcard"><div class="plat">Zoon</div><div class="score">4.9</div><div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><div class="cnt">10 отзывов</div></div>
+      <div class="rcard"><div class="plat">Flamp</div><div class="score">5.0</div><div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><div class="cnt">5 отзывов</div></div>
+    </div>
+    <div class="reco"><div class="big">⅓</div><div class="rt">Каждый <b>третий клиент</b> приходит по рекомендации — лучшее доказательство качества нашей работы.</div></div>
+  </div>
+  <div class="foot"><span class="site">doma-karkas.ru</span><span class="pg">12 / 13</span></div>
+</section>
+
+<!-- ==================== SLIDE 13 · КОНТАКТЫ ==================== -->
+<section class="slide close">
+  <div class="bp-grid"></div>
+  <div class="cpad">
+    <div class="top">
+      <div class="logo">
+        <div class="badge"><svg class="ic"><use href="#i-roof"/></svg></div>
+        <div class="wm">ИНТЕЛ ГРУПП<small>СТРОИТЕЛЬСТВО ДОМОВ</small></div>
+      </div>
+      <div class="badge-year" style="border-color:#ffffff33">ПН–СБ · 9:00–18:00</div>
+    </div>
+    <div class="mid">
+      <div class="kick">Начнём ваш проект</div>
+      <h2>Построим <span class="g">дом вашей мечты</span></h2>
+      <p class="csub">Оставьте заявку — и получите точную смету в день обращения. Фиксированная цена, гарантия 20 лет.</p>
+      <div class="cgrid">
+        <div class="cline"><span class="cic"><svg class="ic"><use href="#i-phone"/></svg></span><div class="cx"><small>Телефон</small><div class="v">+7 (495) 116-96-52</div></div></div>
+        <div class="cline"><span class="cic"><svg class="ic"><use href="#i-phone"/></svg></span><div class="cx"><small>Отдел продаж</small><div class="v">+7 (496) 987-10-77</div></div></div>
+        <div class="cline"><span class="cic"><svg class="ic"><use href="#i-mail"/></svg></span><div class="cx"><small>E-mail</small><div class="v">info@doma-karkas.ru</div></div></div>
+        <div class="cline"><span class="cic"><svg class="ic"><use href="#i-globe"/></svg></span><div class="cx"><small>Сайт</small><div class="v">doma-karkas.ru</div></div></div>
+        <div class="cline"><span class="cic"><svg class="ic"><use href="#i-pin"/></svg></span><div class="cx"><small>География</small><div class="v">Москва и область</div></div></div>
+        <div class="cline"><span class="cic"><svg class="ic"><use href="#i-clock"/></svg></span><div class="cx"><small>Режим работы</small><div class="v">ПН–СБ, 9:00–18:00</div></div></div>
+      </div>
+    </div>
+    <div class="cfoot">
+      <span>ООО «Интел Групп» · ИНН 7726461244 · ОГРН 1197746752323</span>
+      <div class="socials"><span>Telegram</span><span>VK</span><span>YouTube</span><span>Дзен</span><span>RuTube</span></div>
+    </div>
+  </div>
+</section>
